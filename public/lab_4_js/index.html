@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мартинюк Софія | Резюме</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="card header">
+      <p class="subtitle">CYBERSECURITY / WEB DEVELOPMENT</p>
+      <h1>Мартинюк Софія</h1>
+      <p>Студентка / Кібербезпека та веброзробка</p>
+      <p>sofiia.martyniuk.kb.2025@lpnu.ua</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Освіта</h2>
+        <p><strong>Університет:</strong> НУ «Львівська політехніка»</p>
+        <p><strong>Спеціальність:</strong> Кібербезпека та захист інформації</p>
+        <p><strong>Роки навчання:</strong> 2025 – дотепер</p>
+      </section>
+
+      <section class="card">
+        <h2>Про мене</h2>
+        <p>
+          Вивчаю основи веброзробки та кібербезпеки.
+          Хочу створювати зручні сайти й отримувати
+          практичний досвід у програмуванні.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Навички</h2>
+        <ul>
+          <li>HTML5, CSS, JavaScript</li>
+          <li>Python, C#</li>
+          <li>Git та GitHub</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Досвід та проєкти</h2>
+        <ul>
+          <li>Навчальні програми на Python і C#</li>
+          <li>Основи кібербезпеки</li>
+          <li>Розробка вебсторінок</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Відгуки попередніх роботодавців</h2>
+      <p id="reviews-status">Завантаження відгуків...</p>
+      <div id="reviews-list"></div>
+    </section>
+
+    <section class="card contact-section">
+      <h2>Зворотний зв'язок</h2>
+      <p>Маєте запитання або пропозицію? Напишіть мені.</p>
+      <button id="open-contact" class="button">
+        Написати повідомлення
+      </button>
+    </section>
+
+    <footer class="card">
+      <h2>Інформація про систему</h2>
+      <div id="system-info"></div>
+      <p class="copyright">
+        © 2026 Мартинюк Софія. Усі права захищені.
+      </p>
+    </footer>
+  </main>
+
+  <div id="contact-modal" class="modal" hidden>
+    <div
+      class="modal-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <button
+        id="close-contact"
+        class="close-button"
+        type="button"
+        aria-label="Закрити"
+      >
+        &times;
+      </button>
+
+      <h2 id="modal-title">Зворотний зв'язок</h2>
+      <p>Заповніть форму, щоб надіслати повідомлення.</p>
+
+      <form
+        action="https://formspree.io/f/xrpqnjvk"
+        method="POST"
+      >
+        <label for="contact-name">Ім'я</label>
+        <input
+          id="contact-name"
+          type="text"
+          name="name"
+          placeholder="Введіть ім'я"
+          required
+        >
+
+        <label for="contact-email">Email</label>
+        <input
+          id="contact-email"
+          type="email"
+          name="email"
+          placeholder="example@gmail.com"
+          required
+        >
+
+        <label for="contact-phone">Номер телефону</label>
+        <input
+          id="contact-phone"
+          type="tel"
+          name="phone"
+          placeholder="+380XXXXXXXXX"
+          required
+        >
+
+        <label for="contact-message">Повідомлення</label>
+        <textarea
+          id="contact-message"
+          name="message"
+          rows="4"
+          placeholder="Введіть повідомлення..."
+          required
+        ></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="button">
+            Надіслати
+          </button>
+          <button
+            type="button"
+            id="cancel-contact"
+            class="button button-secondary"
+          >
+            Закрити
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

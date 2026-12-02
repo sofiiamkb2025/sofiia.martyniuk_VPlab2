@@ -1,0 +1,403 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 30px 15px;
+  font-family: Arial, sans-serif;
+  background: #1a0508;
+  color: #e5e7eb;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #28090f;
+  border: 1px solid #4a121d;
+  border-radius: 24px;
+  padding: 28px;
+  margin-bottom: 20px;
+}
+
+.header {
+  text-align: center;
+  background: linear-gradient(
+    110deg,
+    #52101d,
+    #75162a,
+    #420d18
+  );
+}
+
+.header h1 {
+  color: white;
+  font-size: 36px;
+  margin: 10px 0;
+}
+
+.subtitle {
+  color: #fca5a5;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+h2 {
+  color: #ff6b81;
+  font-size: 23px;
+  margin-top: 0;
+}
+
+p {
+  overflow-wrap: anywhere;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.grid .card {
+  margin-bottom: 0;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+#reviews-list {
+  display: grid;
+  gap: 15px;
+}
+
+.review {
+  background: #1a0508;
+  border: 1px solid #4a121d;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.review h3 {
+  color: #ff6b81;
+  margin-top: 0;
+}
+
+.review-email {
+  color: #f9a8d4;
+  font-size: 14px;
+}
+
+#system-info {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.copyright {
+  border-top: 1px solid #4a121d;
+  margin-top: 25px;
+  padding-top: 20px;
+  text-align: center;
+  color: #9ca3af;
+}
+
+@media (max-width: 650px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header h1 {
+    font-size: 28px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+
+
+/* Форма зворотного зв'язку */
+
+.contact-section {
+  text-align: center;
+}
+
+.button {
+  background: #75162a;
+  color: white;
+  border: 1px solid #9b213c;
+  padding: 13px 24px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.button:hover {
+  background: #9b213c;
+}
+
+.button-secondary {
+  background: transparent;
+  border-color: #6b1627;
+  color: #e5e7eb;
+}
+
+.button-secondary:hover {
+  background: #4a121d;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  max-height: 95vh;
+  overflow-y: auto;
+  background: #28090f;
+  border: 1px solid #6b1627;
+  border-radius: 24px;
+  padding: 30px;
+  color: #e5e7eb;
+}
+
+.modal-content h2 {
+  margin-bottom: 10px;
+}
+
+.modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.modal-content label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.modal-content input,
+.modal-content textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #6b1627;
+  background: #1a0508;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus {
+  outline: none;
+  border-color: #ff6b81;
+}
+
+.close-button {
+  position: absolute;
+  right: 20px;
+  top: 14px;
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.close-button:hover {
+  color: white;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.form-actions .button {
+  flex: 1;
+}
+
+@media (max-width: 500px) {
+  .modal-content {
+    padding: 22px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+}
+
+
+/* 4. Денна та нічна тема */
+
+/* Кнопка перемикання */
+
+.theme-switcher {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 22px;
+  background: #28090f;
+  color: #ff9aae;
+  border: 1px solid #9b213c;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.theme-switcher:hover {
+  background: #4a121d;
+}
+
+/* Плавна зміна кольорів */
+
+body,
+.card,
+.header,
+.review,
+.modal-content,
+input,
+textarea,
+button {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Світла тема */
+
+html[data-theme="light"] body {
+  background: #fff7f9;
+  color: #334155;
+}
+
+html[data-theme="light"] .card {
+  background: #ffffff;
+  border-color: #e9b6c4;
+  color: #334155;
+  box-shadow: 0 8px 24px rgba(131, 29, 58, 0.08);
+}
+
+html[data-theme="light"] .header {
+  background: linear-gradient(
+    110deg,
+    #ffe1e9,
+    #fff1f5,
+    #f9d4df
+  );
+  color: #59152a;
+}
+
+html[data-theme="light"] .header h1 {
+  color: #59152a;
+}
+
+html[data-theme="light"] .subtitle {
+  color: #9f1239;
+}
+
+html[data-theme="light"] h2 {
+  color: #9f1239;
+}
+
+/* Відгуки */
+
+html[data-theme="light"] .review {
+  background: #fff1f4;
+  border-color: #f2cbd5;
+  color: #334155;
+}
+
+html[data-theme="light"] .review h3 {
+  color: #9f1239;
+}
+
+html[data-theme="light"] .review-email {
+  color: #9f3456;
+}
+
+/* Футер */
+
+html[data-theme="light"] #system-info {
+  color: #334155;
+}
+
+html[data-theme="light"] .copyright {
+  color: #64748b;
+  border-color: #e9b6c4;
+}
+
+/* Форма зворотного зв'язку */
+
+html[data-theme="light"] .modal-content {
+  background: #ffffff;
+  border-color: #e5a3b7;
+  color: #334155;
+}
+
+html[data-theme="light"] .modal-content h2 {
+  color: #9f1239;
+}
+
+html[data-theme="light"] .modal-content input,
+html[data-theme="light"] .modal-content textarea {
+  background: #fff7f9;
+  color: #59152a;
+  border-color: #e8bdc9;
+}
+
+html[data-theme="light"] .modal-content input::placeholder,
+html[data-theme="light"] .modal-content textarea::placeholder {
+  color: #947583;
+}
+
+html[data-theme="light"] .button-secondary {
+  color: #831d3a;
+  border-color: #e5a3b7;
+}
+
+html[data-theme="light"] .button-secondary:hover {
+  background: #ffe1e9;
+}
+
+html[data-theme="light"] .close-button {
+  color: #831d3a;
+}
+
+/* Перемикач у світлій темі */
+
+html[data-theme="light"] .theme-switcher {
+  background: #ffffff;
+  color: #831d3a;
+  border-color: #e5a3b7;
+}
+
+html[data-theme="light"] .theme-switcher:hover {
+  background: #ffe1e9;
+}

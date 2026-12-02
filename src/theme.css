@@ -1,0 +1,141 @@
+
+/* Світла тема сайту */
+
+html[data-theme="light"] {
+  --text: #475569;
+  --text-h: #831d3a;
+  --bg: #fff7f9;
+  --border: #e8bdc9;
+  --code-bg: #ffffff;
+  --accent: #9f1239;
+
+  color-scheme: light;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+html[data-theme="light"] body {
+  background-color: #fff7f9;
+}
+
+/* Основні картки */
+
+.theme-light section,
+.theme-light footer {
+  background: #ffffff !important;
+  border-color: #e9b6c4 !important;
+  color: #334155 !important;
+  box-shadow: 0 10px 25px rgba(131, 29, 58, 0.08);
+}
+
+/* Заголовки */
+
+.theme-light section h2,
+.theme-light section h3,
+.theme-light footer h2 {
+  color: #9f1239 !important;
+}
+
+/* Текст у картках */
+
+.theme-light section p,
+.theme-light section li,
+.theme-light section span,
+.theme-light footer p {
+  color: #334155 !important;
+}
+
+.theme-light section strong,
+.theme-light footer strong {
+  color: #831d3a !important;
+}
+
+/* Шапка сайту */
+
+.theme-light header {
+  background: linear-gradient(
+    110deg,
+    #ffe1e9,
+    #fff1f5,
+    #f9d4df
+  ) !important;
+
+  border-color: #e5a3b7 !important;
+  color: #59152a !important;
+}
+
+.theme-light header h1,
+.theme-light header p {
+  color: #59152a !important;
+}
+
+.theme-light header .uppercase {
+  color: #992a4c !important;
+}
+
+.theme-light header span {
+  background: #fff7fa !important;
+  border-color: #ebbacb !important;
+  color: #59152a !important;
+}
+
+/* Картки відгуків */
+
+.theme-light section [class*="bg-[#1a0508]"] {
+  background: #fff1f4 !important;
+  border-color: #f2cbd5 !important;
+}
+
+/* Модальне вікно */
+
+.theme-light [role="dialog"] > div {
+  background: #ffffff !important;
+  border-color: #e5a3b7 !important;
+}
+
+.theme-light [role="dialog"] h2 {
+  color: #9f1239 !important;
+}
+
+.theme-light [role="dialog"] p,
+.theme-light [role="dialog"] label {
+  color: #475569 !important;
+}
+
+/* Поля форми */
+
+.theme-light [role="dialog"] input,
+.theme-light [role="dialog"] textarea {
+  background: #fff7f9 !important;
+  color: #59152a !important;
+  border-color: #e8bdc9 !important;
+}
+
+.theme-light [role="dialog"] input::placeholder,
+.theme-light [role="dialog"] textarea::placeholder {
+  color: #947583;
+}
+
+/* Кнопки модального вікна */
+
+.theme-light [role="dialog"] button[type="button"] {
+  color: #831d3a !important;
+}
+
+.theme-light [role="dialog"] button[type="submit"] {
+  color: #ffffff !important;
+}
+
+/* Плавна зміна теми */
+
+body,
+section,
+header,
+footer,
+input,
+textarea {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
