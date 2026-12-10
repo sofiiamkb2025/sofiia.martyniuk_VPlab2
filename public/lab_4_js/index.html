@@ -95,10 +95,7 @@
       <h2 id="modal-title">Зворотний зв'язок</h2>
       <p>Заповніть форму, щоб надіслати повідомлення.</p>
 
-      <form
-        action="https://formspree.io/f/xrpqnjvk"
-        method="POST"
-      >
+      <form id="legacy-contact-form">
         <label for="contact-name">Ім'я</label>
         <input
           id="contact-name"
@@ -126,6 +123,26 @@
           required
         >
 
+        <label for="contact-subject">Тема звернення</label>
+        <input
+          id="contact-subject"
+          type="text"
+          name="subject"
+          placeholder="Введіть тему"
+          maxlength="150"
+          required
+        >
+
+        <label for="contact-rating">Оцінка (1–5)</label>
+        <select id="contact-rating" name="rating" required>
+          <option value="">Оберіть оцінку</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+
         <label for="contact-message">Повідомлення</label>
         <textarea
           id="contact-message"
@@ -135,6 +152,7 @@
           required
         ></textarea>
 
+        <p id="legacy-contact-status" aria-live="polite"></p>
         <div class="form-actions">
           <button type="submit" class="button">
             Надіслати

@@ -1,19 +1,23 @@
 {
-  "name": "lab_2_react",
+  "name": "sofiia-martyniuk-lab6-node",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build --outDir lab6-server/public --emptyOutDir",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "npm run build && node server.js",
+    "test": "node --test"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "tailwindcss": "^4.3.3"
+    "tailwindcss": "^4.3.3",
+    "@hapi/hapi": "^21.4.13",
+    "@hapi/inert": "^7.1.2"
   },
   "devDependencies": {
     "@types/react": "^19.2.18",

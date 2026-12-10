@@ -3,6 +3,8 @@ import React, { useEffect, useState } from "react";
 
 function ContactForm() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [status, setStatus] = useState({ message: "", success: false });
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -17,6 +19,41 @@ function ContactForm() {
   const closeModal = () => {
     setIsOpen(false);
     sessionStorage.setItem("contactFormClosed", "true");
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    const formElement = event.currentTarget;
+    const fields = new FormData(formElement);
+    const payload = {
+      name: String(fields.get("name") || "").trim(),
+      email: String(fields.get("email") || "").trim(),
+      phone: String(fields.get("phone") || "").trim(),
+      subject: String(fields.get("subject") || "").trim(),
+      rating: Number(fields.get("rating")),
+      message: String(fields.get("message") || "").trim(),
+    };
+
+    setIsSending(true);
+    setStatus({ message: "", success: false });
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) {
+        setStatus({ message: result.error || "Повідомлення не прийнято.", success: false });
+        return;
+      }
+      setStatus({ message: "Повідомлення успішно збережено на сервері.", success: true });
+      formElement.reset();
+    } catch {
+      setStatus({ message: "Не вдалося з'єднатися з локальним сервером.", success: false });
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -58,11 +95,7 @@ function ContactForm() {
               Залиште свої контактні дані та повідомлення.
             </p>
 
-            <form
-              action="https://formspree.io/f/xrpqnjvk"
-              method="POST"
-              className="space-y-4"
-            >
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="block text-gray-200 mb-2">
                   Ім'я
@@ -103,6 +136,39 @@ function ContactForm() {
               </div>
 
               <div>
+                <label className="block text-gray-200 mb-2" htmlFor="contact-subject">
+                  Тема звернення
+                </label>
+                <input
+                  id="contact-subject"
+                  type="text"
+                  name="subject"
+                  maxLength={150}
+                  required
+                  placeholder="Введіть тему"
+                  className="w-full rounded-xl border border-[#6b1627] bg-[#1a0508] p-3 text-white outline-none focus:border-[#ff6b81]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-gray-200 mb-2" htmlFor="contact-rating">
+                  Оцінка (від 1 до 5)
+                </label>
+                <select
+                  id="contact-rating"
+                  name="rating"
+                  defaultValue=""
+                  required
+                  className="w-full rounded-xl border border-[#6b1627] bg-[#1a0508] p-3 text-white outline-none focus:border-[#ff6b81]"
+                >
+                  <option value="" disabled>Оберіть оцінку</option>
+                  {[1, 2, 3, 4, 5].map((rating) => (
+                    <option key={rating} value={rating}>{rating}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
                 <label className="block text-gray-200 mb-2">
                   Повідомлення
                 </label>
@@ -115,12 +181,22 @@ function ContactForm() {
                 />
               </div>
 
+              {status.message && (
+                <p
+                  role={status.success ? "status" : "alert"}
+                  className={status.success ? "text-green-400" : "text-red-400"}
+                >
+                  {status.message}
+                </p>
+              )}
+
               <div className="flex gap-3 pt-3">
                 <button
                   type="submit"
+                  disabled={isSending}
                   className="flex-1 rounded-xl bg-[#75162a] px-5 py-3 font-semibold text-white hover:bg-[#9b213c] transition-colors"
                 >
-                  Надіслати
+                  {isSending ? "Надсилається..." : "Надіслати"}
                 </button>
 
                 <button

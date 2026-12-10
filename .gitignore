@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Lab №6: generated static site and local feedback
+lab6-server/public/
+data/feedback.jsonl

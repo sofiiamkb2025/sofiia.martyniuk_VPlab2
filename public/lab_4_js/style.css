@@ -199,7 +199,8 @@ ul {
 }
 
 .modal-content input,
-.modal-content textarea {
+.modal-content textarea,
+.modal-content select {
   width: 100%;
   padding: 12px;
   border-radius: 10px;
@@ -211,7 +212,8 @@ ul {
 }
 
 .modal-content input:focus,
-.modal-content textarea:focus {
+.modal-content textarea:focus,
+.modal-content select:focus {
   outline: none;
   border-color: #ff6b81;
 }
@@ -283,6 +285,7 @@ body,
 .modal-content,
 input,
 textarea,
+select,
 button {
   transition:
     background-color 0.3s ease,
@@ -366,7 +369,8 @@ html[data-theme="light"] .modal-content h2 {
 }
 
 html[data-theme="light"] .modal-content input,
-html[data-theme="light"] .modal-content textarea {
+html[data-theme="light"] .modal-content textarea,
+html[data-theme="light"] .modal-content select {
   background: #fff7f9;
   color: #59152a;
   border-color: #e8bdc9;

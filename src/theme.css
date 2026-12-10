@@ -105,7 +105,8 @@ html[data-theme="light"] body {
 /* Поля форми */
 
 .theme-light [role="dialog"] input,
-.theme-light [role="dialog"] textarea {
+.theme-light [role="dialog"] textarea,
+.theme-light [role="dialog"] select {
   background: #fff7f9 !important;
   color: #59152a !important;
   border-color: #e8bdc9 !important;

@@ -10,7 +10,7 @@ function Reviews() {
     async function fetchReviews() {
       try {
         const response = await fetch(
-          "https://jsonplaceholder.typicode.com/posts/12/comments"
+          "/reviews-sample.json"
         );
 
         if (!response.ok) {

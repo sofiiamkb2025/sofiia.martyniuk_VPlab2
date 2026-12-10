@@ -67,7 +67,7 @@ async function loadReviews() {
 
   try {
     const response = await fetch(
-      "https://jsonplaceholder.typicode.com/posts/12/comments"
+      "/reviews-sample.json"
     );
 
     if (!response.ok) {
@@ -108,6 +108,36 @@ function setupContactForm() {
   const openButton = document.getElementById("open-contact");
   const closeButton = document.getElementById("close-contact");
   const cancelButton = document.getElementById("cancel-contact");
+  const form = document.getElementById("legacy-contact-form");
+  const status = document.getElementById("legacy-contact-status");
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const fields = new FormData(form);
+    const payload = {
+      name: String(fields.get("name") || "").trim(),
+      email: String(fields.get("email") || "").trim(),
+      phone: String(fields.get("phone") || "").trim(),
+      subject: String(fields.get("subject") || "").trim(),
+      message: String(fields.get("message") || "").trim(),
+      rating: Number(fields.get("rating")),
+    };
+    status.textContent = "";
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json();
+      status.textContent = response.ok && result.ok
+        ? "Звернення збережено локально."
+        : (result.error || "Звернення не прийнято.");
+      if (response.ok && result.ok) form.reset();
+    } catch {
+      status.textContent = "Локальний сервер недоступний.";
+    }
+  });
 
   function openModal() {
     modal.hidden = false;
